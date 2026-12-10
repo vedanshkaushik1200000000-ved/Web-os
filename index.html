@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>Mr Doc — Project Hub</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="lockScreen" class="screen lock-screen">
+  <div class="lock-card">
+    <div class="brand-mark">D</div>
+    <p class="eyebrow">PROJECT WORKSPACE</p>
+    <h1>Mr Doc</h1>
+    <p class="muted">Your projects. Your workspace.</p>
+    <form id="unlockForm">
+      <input id="passwordInput" type="password" placeholder="Enter workspace password" autocomplete="off" required>
+      <button class="primary" type="submit">Unlock workspace</button>
+      <p id="lockError" class="error" aria-live="polite"></p>
+    </form>
+    <p class="tiny">First visit? Default password: <b>mrdoc</b>. Change it in Settings.</p>
+  </div>
+</div>
+
+<div id="introScreen" class="screen intro-screen hidden">
+  <div class="intro-logo">D</div><h1>Mr Doc</h1><p>Preparing your workspace…</p>
+  <button id="skipIntro" class="ghost">Skip intro</button>
+</div>
+
+<div id="desktop" class="desktop hidden">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mini">D</span><b>Mr Doc</b></div>
+    <div class="top-actions">
+      <button id="searchOpen" class="icon-btn" title="Search">⌕</button>
+      <button id="settingsOpen" class="icon-btn" title="Settings">⚙</button>
+    </div>
+  </header>
+  <main id="home" class="home">
+    <div class="desktop-icons" id="appGrid"></div>
+    <div class="empty-state" id="emptyState">
+      <div class="empty-symbol">＋</div><h2>Your workspace is ready</h2>
+      <p>Create a project or import an existing HTML app.</p>
+      <button class="primary" id="emptyCreate">Create your first app</button>
+    </div>
+  </main>
+  <section id="appView" class="app-view hidden">
+    <div class="app-toolbar">
+      <button id="backHome" class="toolbar-back">← Home</button>
+      <strong id="activeAppName">App</strong>
+      <div class="toolbar-spacer"></div>
+      <button id="toggleWindow" class="toolbar-btn">Window mode</button>
+      <button id="closeApp" class="toolbar-btn">Close</button>
+    </div>
+    <div id="runtimeHost" class="runtime-host"></div>
+  </section>
+  <div id="searchPanel" class="search-panel hidden">
+    <div class="search-box"><span>⌕</span><input id="searchInput" placeholder="Search apps, folders and project files…"><button id="searchClose">✕</button></div>
+    <div class="search-filters"><button class="active" data-filter="all">All</button><button data-filter="apps">Apps</button><button data-filter="files">Files</button></div>
+    <div id="searchResults" class="search-results"></div>
+  </div>
+  <div id="settingsPanel" class="settings-panel hidden">
+    <div class="panel-heading"><div><p class="eyebrow">CONTROL CENTER</p><h2>Settings</h2></div><button id="settingsClose" class="icon-btn">✕</button></div>
+    <label>Appearance<select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option><option value="auto">Auto</option></select></label>
+    <label>Wallpaper<input id="wallpaperInput" type="file" accept="image/*"></label>
+    <label>Workspace password<input id="newPassword" type="password" placeholder="Set a new password"></label>
+    <button id="savePassword" class="secondary">Update password</button>
+    <div class="divider"></div>
+    <h3>Data management</h3>
+    <p class="muted small">Projects are stored in this browser on this device. Export a backup before clearing browser data.</p>
+    <button id="exportBackup" class="secondary">Export workspace backup</button>
+    <label class="file-button">Import workspace backup<input id="importBackup" type="file" accept="application/json,.json"></label>
+    <button id="clearWorkspace" class="danger">Delete all local projects</button>
+    <p class="tiny">Browser storage limits vary by device. This website cannot access the full device filesystem.</p>
+  </div>
+  <div id="createDialog" class="dialog hidden">
+    <div class="dialog-card">
+      <button class="dialog-x" id="createClose">✕</button><p class="eyebrow">NEW PROJECT</p><h2>Create an app</h2>
+      <label>App name<input id="newAppName" maxlength="40" placeholder="My first app"></label>
+      <label>Starter template<select id="templateSelect"><option value="blank">Blank page</option><option value="starter">HTML starter</option></select></label>
+      <button id="createApp" class="primary">Create app</button>
+    </div>
+  </div>
+  <div id="editorDialog" class="editor-dialog hidden">
+    <div class="editor-head"><div><p class="eyebrow">DEVELOPER WORKSPACE</p><h2 id="editorTitle">Project editor</h2></div><button id="editorClose" class="icon-btn">✕</button></div>
+    <div class="editor-layout">
+      <aside class="file-list"><div class="file-list-head">FILES <button id="addFile">＋</button></div><div id="fileItems"></div></aside>
+      <section class="code-area">
+        <div class="code-actions"><span id="currentFileName">index.html</span><div><button id="saveFile">Save</button><button id="previewApp" class="primary small-btn">Preview</button><button id="exportProject">Export project</button></div></div>
+        <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="editor-foot"><span id="saveStatus">Auto-save enabled</span><span>HTML / CSS / JS editor</span></div>
+      </section>
+    </div>
+  </div>
+  <div id="contextMenu" class="context-menu hidden"><button data-action="open">Open</button><button data-action="edit">Edit</button><button data-action="rename">Rename</button><button data-action="delete">Move to Recycle Bin</button></div>
+  <div id="toast" class="toast"></div>
+  <footer class="taskbar">
+    <button id="homeButton" class="task-home"><span class="brand-mini">D</span></button>
+    <div id="taskApps" class="task-apps"></div>
+    <div class="task-right"><span id="networkStatus">● Online</span><span id="clock"></span><button id="quickSettings" class="task-quick">⌄</button></div>
+  </footer>
+  <div id="quickPanel" class="quick-panel hidden"><b>Quick settings</b><button data-theme="dark">Dark theme</button><button data-theme="light">Light theme</button><button data-theme="auto">Auto theme</button><button id="quickSound">Sound: Off</button><button id="quickSettingsClose">Close</button></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
